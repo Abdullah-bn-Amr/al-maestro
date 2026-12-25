@@ -293,9 +293,12 @@ body { background: #ffffff; }
 }
 
 .apt-grid {
+    list-style: none;
+    margin: 0;
+    padding: 0;
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(132px, 1fr));
-    gap: 10px;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
 }
 
 .apt-tile {
@@ -303,41 +306,93 @@ body { background: #ffffff; }
     display: block;
     padding: 0;
     margin: 0;
-    aspect-ratio: 1 / 1;
-    border: 1px solid var(--apt-line);
-    border-radius: 14px;
-    overflow: hidden;
-    background: var(--apt-blue-tint);
-    cursor: pointer;
-    -webkit-tap-highlight-color: transparent;
-    transition: transform 140ms ease, box-shadow 160ms ease, border-color 160ms ease;
 }
 
-.apt-tile img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 260ms ease; }
+.apt-card {
+    display: block;
+    width: 100%;
+    padding: 0;
+    text-align: left;
+    background: #ffffff;
+    border: 1px solid var(--apt-line);
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 1px 2px rgba(11, 42, 107, 0.05);
+    cursor: pointer;
+    font: inherit;
+    color: inherit;
+    transition: transform 120ms ease, box-shadow 120ms ease;
+}
 
-.apt-tile-word {
-    position: absolute;
-    inset: auto 0 0 0;
-    padding: 22px 10px 8px;
-    background: linear-gradient(to top, rgba(8, 30, 84, 0.95), rgba(8, 30, 84, 0.6) 55%, rgba(8, 30, 84, 0));
-    color: #ffffff;
-    font-size: 0.9rem;
+.apt-card:active { transform: scale(0.972); box-shadow: 0 6px 18px rgba(11, 42, 107, 0.12); }
+
+.apt-card:focus-visible,
+.apt-say:focus-visible { outline: 2px solid var(--apt-blue-bright); outline-offset: 2px; }
+
+.apt-media {
+    display: block;
+    aspect-ratio: 4 / 3;
+    overflow: hidden;
+    background: #eef3fb;
+}
+
+.apt-media img { display: block; width: 100%; height: 100%; object-fit: cover; }
+
+.apt-body { display: block; padding: 10px 12px 11px; }
+
+.apt-word-label {
+    display: block;
+    font-size: 15px;
     font-weight: 700;
-    line-height: 1.15;
+    line-height: 1.2;
+    color: var(--apt-blue);
+    direction: ltr;
     text-align: left;
 }
 
-.apt-tile:hover { box-shadow: 0 8px 20px rgba(11, 42, 107, 0.18); border-color: #B9CBF0; }
-.apt-tile:hover img { transform: scale(1.03); }
-.apt-tile:active { transform: scale(0.97); }
-.apt-tile:focus-visible { outline: 3px solid var(--apt-blue-bright); outline-offset: 2px; }
+.apt-pos-label {
+    display: block;
+    margin-top: 3px;
+    font-size: 10px;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+    color: var(--apt-ink-2);
+    direction: ltr;
+    text-align: left;
+}
 
-.apt-tile.is-tapped { animation: apt-tap 340ms ease; }
+.apt-ar-label {
+    display: block;
+    margin-top: 6px;
+    font-size: 14px;
+    line-height: 1.35;
+    color: #33415c;
+    text-align: right;
+}
 
-@keyframes apt-tap {
-    0% { box-shadow: 0 0 0 0 rgba(29, 91, 224, 0.55); transform: scale(0.96); }
-    60% { box-shadow: 0 0 0 10px rgba(29, 91, 224, 0); transform: scale(1); }
-    100% { box-shadow: 0 0 0 0 rgba(29, 91, 224, 0); transform: scale(1); }
+.apt-say {
+    position: absolute;
+    top: 8px;
+    right: 8px;
+    width: 34px;
+    height: 34px;
+    display: grid;
+    place-items: center;
+    padding: 0;
+    border: 1px solid var(--apt-line);
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.94);
+    color: var(--apt-blue);
+    cursor: pointer;
+    box-shadow: 0 1px 4px rgba(11, 42, 107, 0.14);
+    transition: transform 100ms ease;
+}
+
+.apt-say:active { transform: scale(0.92); }
+
+.apt-tile.is-tapped .apt-card { animation: apt-tap 340ms ease; }
+
+
 }
 
 /* ---------- word card ---------- */
@@ -375,7 +430,8 @@ body { background: #ffffff; }
 .apt-dialog-body { padding: 0; max-height: 88vh; overflow-y: auto; overscroll-behavior: contain; }
 .apt-dialog-body > img {
     width: 100%;
-    aspect-ratio: 1 / 1;
+    aspect-ratio: 4 / 3;
+    background: #eef3fb;
     object-fit: cover;
     display: block;
     animation: apt-image-in 420ms cubic-bezier(0.16, 0.84, 0.3, 1) both;
@@ -510,13 +566,21 @@ body { background: #ffffff; }
 .apt-close:active { transform: scale(0.94); }
 .apt-close:focus-visible { outline: 3px solid rgba(18, 71, 184, 0.45); outline-offset: 2px; }
 
+@media (min-width: 420px) {
+    .apt-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+
 @media (min-width: 768px) {
-    .apt-grid { grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 12px; }
+    .apt-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
+    .apt-word-label { font-size: 16px; }
 }
 
 @media (max-width: 359px) {
-    .apt-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
-    .apt-tile-word { font-size: 0.82rem; padding: 18px 8px 7px; }
+    .apt-grid { gap: 10px; }
+    .apt-body { padding: 8px 10px 10px; }
+    .apt-word-label { font-size: 14px; }
+    .apt-ar-label { font-size: 13px; }
+    .apt-say { width: 30px; height: 30px; }
 }
 
 /* motion stays, just quicker, when the phone asks for less of it */
@@ -720,7 +784,7 @@ body {
 
     <section class="sec">
         <h2 class="sec-title">الكلمات</h2>
-        <div class="apt-grid" id="grid" dir="ltr"></div>
+        <ul class="apt-grid" id="grid" dir="ltr"></ul>
     </section>
 </main>
 
@@ -909,27 +973,70 @@ body {
     /* ---------- the grid ---------- */
     var grid = document.getElementById('grid');
 
-    WORDS.forEach(function (word, index) {
-        var tile = document.createElement('button');
-        tile.type = 'button';
-        tile.className = 'apt-tile';
-        tile.setAttribute('aria-label', (index + 1) + '. ' + word.en + ' — ' + word.ar);
+    var SPEAKER_SVG = '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false">'
+        + '<path d="M4 9.5h3.2L12 5.6v12.8L7.2 14.5H4z" fill="currentColor" />'
+        + '<path d="M15.2 8.6a4.6 4.6 0 0 1 0 6.8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />'
+        + '<path d="M17.8 6.1a8 8 0 0 1 0 11.8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />'
+        + '</svg>';
 
+    WORDS.forEach(function (word, index) {
+        var tile = document.createElement('li');
+        tile.className = 'apt-tile';
+
+        var card = document.createElement('button');
+        card.type = 'button';
+        card.className = 'apt-card';
+        card.setAttribute('aria-label', (index + 1) + '. ' + word.en + ' — ' + word.ar);
+
+        var media = document.createElement('span');
+        media.className = 'apt-media';
         var img = document.createElement('img');
         img.src = word.img;
         img.alt = '';
         img.loading = index < 6 ? 'eager' : 'lazy';
         img.width = 820;
         img.height = 820;
+        media.appendChild(img);
 
-        var label = document.createElement('span');
-        label.className = 'apt-tile-word';
-        label.lang = 'en';
-        label.textContent = word.en;
+        var body = document.createElement('span');
+        body.className = 'apt-body';
 
-        tile.appendChild(img);
-        tile.appendChild(label);
-        tile.addEventListener('click', function () { openCard(word, tile); });
+        var wordLabel = document.createElement('span');
+        wordLabel.className = 'apt-word-label';
+        wordLabel.lang = 'en';
+        wordLabel.textContent = word.en;
+
+        var posLabel = document.createElement('span');
+        posLabel.className = 'apt-pos-label';
+        posLabel.lang = 'en';
+        posLabel.textContent = word.pos;
+
+        var arLabel = document.createElement('span');
+        arLabel.className = 'apt-ar-label';
+        arLabel.lang = 'ar';
+        arLabel.dir = 'rtl';
+        arLabel.textContent = word.ar;
+
+        body.appendChild(wordLabel);
+        body.appendChild(posLabel);
+        body.appendChild(arLabel);
+        card.appendChild(media);
+        card.appendChild(body);
+        card.addEventListener('click', function () { openCard(word, tile); });
+
+        var say = document.createElement('button');
+        say.type = 'button';
+        say.className = 'apt-say';
+        say.setAttribute('aria-label', 'اسمع كلمة ' + word.en);
+        say.innerHTML = SPEAKER_SVG;
+        say.addEventListener('click', function (event) {
+            event.stopPropagation();
+            tapSound();
+            playWord(word, function () { /* the card carries the hint, not the grid */ });
+        });
+
+        tile.appendChild(card);
+        tile.appendChild(say);
         grid.appendChild(tile);
     });
 
