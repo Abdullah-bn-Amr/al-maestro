@@ -40,7 +40,7 @@
 * { box-sizing: border-box; }
 html, body { margin: 0; min-height: 100%; }
 body {
-    padding-top: calc(62px + env(safe-area-inset-top, 0px));
+    padding-top: calc(100px + env(safe-area-inset-top, 0px));
     background: #ffffff;
     color: var(--apt-ink);
     font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", "Helvetica Neue", Arial, sans-serif;
@@ -193,13 +193,14 @@ body {
     top: 0;
     left: 0;
     right: 0;
-    height: calc(62px + env(safe-area-inset-top, 0px));
+    height: calc(100px + env(safe-area-inset-top, 0px));
     z-index: 40;
     pointer-events: none;
-    background: rgba(255, 255, 255, 0.78);
-    -webkit-backdrop-filter: blur(14px) saturate(1.6);
-    backdrop-filter: blur(14px) saturate(1.6);
-    border-bottom: 1px solid rgba(11, 42, 107, 0.10);
+    background: linear-gradient(to bottom, rgba(255, 255, 255, 0.55) 0%, rgba(255, 255, 255, 0.32) 45%, rgba(255, 255, 255, 0) 100%);
+    -webkit-backdrop-filter: blur(16px) saturate(1.6);
+    backdrop-filter: blur(16px) saturate(1.6);
+    -webkit-mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 1) 0%, rgba(0, 0, 0, 0.85) 30%, rgba(0, 0, 0, 0) 100%);
+    mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 1) 0%, rgba(0, 0, 0, 0.85) 30%, rgba(0, 0, 0, 0) 100%);
 }
 </style>
 </head>
@@ -221,9 +222,7 @@ body {
                 <span class="lesson-body">
                     <span class="lesson-row">
                         <span class="lesson-title" lang="en">Airport</span>
-                        <span class="lesson-ar" lang="ar">المطار</span>
                     </span>
-                    <span class="lesson-meta" lang="en">Unit 7 · 20 words</span>
                 </span>
                 <span class="lesson-go" aria-hidden="true">›</span>
             </a>
