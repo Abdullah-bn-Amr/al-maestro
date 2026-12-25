@@ -753,7 +753,7 @@ body {
 <div class="top-frost" aria-hidden="true"></div>
 <main class="wrap">
     <nav class="back-nav" aria-label="رجوع">
-        <a class="back-link" href="../"><span class="back-ico" aria-hidden="true">→</span>الدروس</a>
+        <a class="back-link" href="../" aria-label="الدروس"><span class="back-ico" aria-hidden="true">→</span></a>
     </nav>
     <header class="page-head">
         <h1 class="page-title">At the Airport</h1>
@@ -1024,15 +1024,8 @@ body {
         posLabel.lang = 'en';
         posLabel.textContent = word.pos;
 
-        var arLabel = document.createElement('span');
-        arLabel.className = 'apt-ar-label';
-        arLabel.lang = 'ar';
-        arLabel.dir = 'rtl';
-        arLabel.textContent = word.ar;
-
         body.appendChild(wordLabel);
         body.appendChild(posLabel);
-        body.appendChild(arLabel);
         card.appendChild(media);
         card.appendChild(body);
         card.addEventListener('click', function () { openCard(word, tile); });
