@@ -1,5 +1,5 @@
 /* AL MAESTRO service worker */
-var CACHE = 'al-maestro-v4';
+var CACHE = 'al-maestro-v5';
 
 var SHELL = [
     './',
