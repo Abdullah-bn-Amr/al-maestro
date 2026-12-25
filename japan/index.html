@@ -593,6 +593,7 @@ body { background: #ffffff; }
 /* ---------- standalone page shell ---------- */
 * { box-sizing: border-box; }
 body {
+    padding-top: calc(62px + env(safe-area-inset-top, 0px));
     background: #ffffff;
     color: var(--apt-ink);
     font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", "Helvetica Neue", Arial, sans-serif;
@@ -631,6 +632,7 @@ body {
     font-size: 0.92rem;
     letter-spacing: 0.03em;
     color: var(--apt-ink-2);
+    font-weight: 700;
 }
 
 .sec { margin: 26px 0 0; }
@@ -741,17 +743,32 @@ body {
     width: 100%;
     height: min(72vh, 520px);
 }
+
+/* ---------- frosted band across the top while the page scrolls under it ---------- */
+.top-frost {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: calc(62px + env(safe-area-inset-top, 0px));
+    z-index: 40;
+    pointer-events: none;
+    background: rgba(255, 255, 255, 0.78);
+    -webkit-backdrop-filter: blur(14px) saturate(1.6);
+    backdrop-filter: blur(14px) saturate(1.6);
+    border-bottom: 1px solid rgba(11, 42, 107, 0.10);
+}
 </style>
 </head>
 <body>
+<div class="top-frost" aria-hidden="true"></div>
 <main class="wrap">
     <nav class="back-nav" aria-label="رجوع">
-        <a class="back-link" href="../"><span class="back-ico" aria-hidden="true">→</span>الدروس</a>
+        <a class="back-link" href="../" aria-label="الدروس"><span class="back-ico" aria-hidden="true">→</span></a>
     </nav>
     <header class="page-head">
         <h1 class="page-title">My First Trip to Japan</h1>
         <p class="page-brand">AL MAESTRO · 25 words</p>
-        <p class="page-sub" dir="rtl" lang="ar">تجربة السفر الأولى إلى اليابان</p>
     </header>
 
     <section class="sec">
@@ -1018,15 +1035,8 @@ body {
         posLabel.lang = 'en';
         posLabel.textContent = word.pos;
 
-        var arLabel = document.createElement('span');
-        arLabel.className = 'apt-ar-label';
-        arLabel.lang = 'ar';
-        arLabel.dir = 'rtl';
-        arLabel.textContent = word.ar;
-
         body.appendChild(wordLabel);
         body.appendChild(posLabel);
-        body.appendChild(arLabel);
         card.appendChild(media);
         card.appendChild(body);
         card.addEventListener('click', function () { openCard(word, tile); });
