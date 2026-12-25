@@ -40,6 +40,7 @@
 * { box-sizing: border-box; }
 html, body { margin: 0; min-height: 100%; }
 body {
+    padding-top: calc(62px + env(safe-area-inset-top, 0px));
     background: #ffffff;
     color: var(--apt-ink);
     font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", "Helvetica Neue", Arial, sans-serif;
@@ -185,9 +186,25 @@ body {
 @media (prefers-reduced-motion: reduce) {
     .lesson-tile { transition: none; }
 }
+
+/* ---------- frosted band across the top while the page scrolls under it ---------- */
+.top-frost {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: calc(62px + env(safe-area-inset-top, 0px));
+    z-index: 40;
+    pointer-events: none;
+    background: rgba(255, 255, 255, 0.78);
+    -webkit-backdrop-filter: blur(14px) saturate(1.6);
+    backdrop-filter: blur(14px) saturate(1.6);
+    border-bottom: 1px solid rgba(11, 42, 107, 0.10);
+}
 </style>
 </head>
 <body>
+<div class="top-frost" aria-hidden="true"></div>
 <main class="wrap">
     <header class="page-head">
         <h1 class="page-title">AL MAESTRO</h1>
@@ -207,6 +224,15 @@ body {
                         <span class="lesson-ar" lang="ar">المطار</span>
                     </span>
                     <span class="lesson-meta" lang="en">Unit 7 · 20 words</span>
+                </span>
+                <span class="lesson-go" aria-hidden="true">›</span>
+            </a>
+            <a class="lesson-tile" href="japan/">
+                <span class="lesson-badge" aria-hidden="true">⛩︎</span>
+                <span class="lesson-body">
+                    <span class="lesson-row">
+                        <span class="lesson-title" lang="en">My First Trip to Japan</span>
+                    </span>
                 </span>
                 <span class="lesson-go" aria-hidden="true">›</span>
             </a>
