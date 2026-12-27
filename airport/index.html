@@ -1345,7 +1345,8 @@ body {
         var rect = video.getBoundingClientRect();
         var x = event.clientX - rect.left;
         var now = Date.now();
-        var isDouble = (now - tapRef.time) < 330 && Math.abs(x - tapRef.x) < 70;
+        /* a natural double tap lands 300-400ms apart on a phone, so the window is 450ms */
+        var isDouble = (now - tapRef.time) < 450 && Math.abs(x - tapRef.x) < 70;
         if (isDouble) {
             if (singleTap) { window.clearTimeout(singleTap); singleTap = null; }
             if (x > rect.width * 0.55) {
@@ -1361,7 +1362,8 @@ body {
         } else {
             tapRef = { time: now, x: x };
             if (singleTap) window.clearTimeout(singleTap);
-            singleTap = window.setTimeout(function () { togglePlay(); singleTap = null; }, 240);
+            /* wait a touch longer than the double-tap window, so a single tap never eats the second one */
+            singleTap = window.setTimeout(function () { togglePlay(); singleTap = null; }, 470);
         }
     });
 
