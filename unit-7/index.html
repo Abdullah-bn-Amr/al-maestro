@@ -1,0 +1,280 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Unit 7 · AL MAESTRO</title>
+<meta name="description" content="دروس الوحدة السابعة: كل درس بفيديو وكلماته.">
+<meta name="theme-color" content="#08256F">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="AL MAESTRO">
+<meta property="og:title" content="AL MAESTRO">
+<meta property="og:description" content="منصة الدروس: كل درس بفيديو وكلماته. اختر الدرس وابدأ.">
+<meta property="og:image" content="https://abdullah-bn-amr.github.io/al-maestro/preview.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:url" content="https://abdullah-bn-amr.github.io/al-maestro/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="AL MAESTRO">
+<meta name="twitter:description" content="منصة الدروس: كل درس بفيديو وكلماته. اختر الدرس وابدأ.">
+<meta name="twitter:image" content="https://abdullah-bn-amr.github.io/al-maestro/preview.jpg">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+<link rel="apple-touch-icon" sizes="192x192" href="icons/icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="AL MAESTRO">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="application-name" content="AL MAESTRO">
+<style>
+:root {
+    --apt-blue: #0B2A6B;
+    --apt-blue-mid: #1247B8;
+    --apt-blue-bright: #1D5BE0;
+    --apt-blue-tint: #EEF3FF;
+    --apt-ink: #0B1B3A;
+    --apt-ink-2: #4A5B7A;
+    --apt-line: #D9E3F7;
+    --apt-gold: #E8A317;
+}
+
+* { box-sizing: border-box; }
+html, body { margin: 0; min-height: 100%; }
+body {
+    padding-top: calc(100px + env(safe-area-inset-top, 0px));
+    background: #ffffff;
+    color: var(--apt-ink);
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", "Helvetica Neue", Arial, sans-serif;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+    -webkit-text-size-adjust: 100%;
+    -webkit-tap-highlight-color: transparent;
+}
+
+.wrap { max-width: 760px; margin: 0 auto; padding: 34px 16px 60px; }
+
+.page-head { text-align: center; margin: 0 0 6px; }
+
+.page-title {
+    margin: 0 auto 8px;
+    font-family: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+    font-size: clamp(2.05rem, 7.4vw, 2.9rem);
+    font-weight: 800;
+    line-height: 1.14;
+    letter-spacing: -0.015em;
+    text-align: center;
+    color: var(--apt-blue);
+}
+
+.page-brand {
+    margin: 0 auto;
+    text-align: center;
+    font-size: 0.92rem;
+    letter-spacing: 0.03em;
+    color: var(--apt-ink-2);
+    font-style: italic;
+    font-family: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+}
+
+.brand-rule {
+    width: 96px;
+    height: 3px;
+    margin: 14px auto 0;
+    border-radius: 999px;
+    background: var(--apt-gold);
+}
+
+.sec { margin: 30px 0 0; }
+
+.sec-title {
+    margin: 0 0 12px;
+    font-size: 1.5rem;
+    font-weight: 800;
+    line-height: 1.2;
+    color: var(--apt-blue);
+}
+
+/* ---------- lesson tiles: same rounded card language as the word cards ---------- */
+.lesson-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 12px;
+}
+
+.lesson-tile {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    min-height: 96px;
+    padding: 16px 18px;
+    border: 1px solid rgba(11, 42, 107, 0.18);
+    border-radius: 18px;
+    background: linear-gradient(135deg, #0B2A6B 0%, #1247B8 58%, #1D5BE0 100%);
+    color: #ffffff;
+    text-decoration: none;
+    box-shadow: 0 10px 24px rgba(11, 42, 107, 0.22);
+    -webkit-tap-highlight-color: transparent;
+    transition: transform 140ms ease, box-shadow 160ms ease;
+    overflow: hidden;
+}
+
+.lesson-tile::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(120% 90% at 100% 0%, rgba(255, 255, 255, 0.22), rgba(255, 255, 255, 0) 60%);
+    pointer-events: none;
+}
+
+.lesson-tile:hover { box-shadow: 0 14px 30px rgba(11, 42, 107, 0.28); }
+.lesson-tile:active { transform: scale(0.985); }
+.lesson-tile:focus-visible { outline: 3px solid var(--apt-blue-bright); outline-offset: 3px; }
+
+.lesson-badge {
+    flex: 0 0 auto;
+    display: grid;
+    place-items: center;
+    width: 52px;
+    height: 52px;
+    border-radius: 14px;
+    background: rgba(255, 255, 255, 0.16);
+    border: 1px solid rgba(255, 255, 255, 0.34);
+    font-size: 1.5rem;
+    line-height: 1;
+}
+
+.lesson-body { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
+
+.lesson-row { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; }
+
+.lesson-title {
+    font-size: 1.45rem;
+    font-weight: 800;
+    line-height: 1.15;
+    letter-spacing: -0.01em;
+}
+
+.lesson-ar {
+    font-size: 0.95rem;
+    font-weight: 700;
+    color: rgba(255, 255, 255, 0.9);
+    border: 1px solid rgba(255, 255, 255, 0.4);
+    border-radius: 999px;
+    padding: 1px 9px;
+    font-family: "Noto Naskh Arabic", "Noto Sans Arabic", "Geeza Pro", "Segoe UI", system-ui, sans-serif;
+}
+
+.lesson-meta {
+    font-size: 0.86rem;
+    color: rgba(255, 255, 255, 0.82);
+}
+
+.lesson-go {
+    flex: 0 0 auto;
+    margin-inline-start: auto;
+    font-size: 1.6rem;
+    line-height: 1;
+    color: rgba(255, 255, 255, 0.85);
+}
+
+@media (min-width: 560px) {
+    .wrap { padding: 42px 24px 72px; }
+    .lesson-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+    .lesson-tile { min-height: 112px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .lesson-tile { transition: none; }
+}
+
+/* ---------- back to the unit list ---------- */
+.back-nav { margin: 0 0 12px; }
+.back-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 44px;
+    padding: 0 15px;
+    border: 1px solid var(--apt-line);
+    border-radius: 999px;
+    background: #ffffff;
+    color: var(--apt-blue);
+    font-size: 0.95rem;
+    font-weight: 700;
+    text-decoration: none;
+    -webkit-tap-highlight-color: transparent;
+    transition: background 140ms ease, transform 140ms ease;
+}
+.back-link:hover { background: var(--apt-blue-tint); }
+.back-link:active { transform: scale(0.97); }
+.back-link:focus-visible { outline: 3px solid var(--apt-blue-bright); outline-offset: 3px; }
+.back-ico { font-size: 1.05rem; line-height: 1; }
+
+/* ---------- frosted band across the top while the page scrolls under it ---------- */
+.top-frost {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: calc(100px + env(safe-area-inset-top, 0px));
+    z-index: 40;
+    pointer-events: none;
+    background: linear-gradient(to bottom, rgba(255, 255, 255, 0.55) 0%, rgba(255, 255, 255, 0.32) 45%, rgba(255, 255, 255, 0) 100%);
+    -webkit-backdrop-filter: blur(16px) saturate(1.6);
+    backdrop-filter: blur(16px) saturate(1.6);
+    -webkit-mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 1) 0%, rgba(0, 0, 0, 0.85) 30%, rgba(0, 0, 0, 0) 100%);
+    mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 1) 0%, rgba(0, 0, 0, 0.85) 30%, rgba(0, 0, 0, 0) 100%);
+}
+</style>
+</head>
+<body>
+<div class="top-frost" aria-hidden="true"></div>
+<main class="wrap">
+    <nav class="back-nav">
+        <a class="back-link" href="../" aria-label="الوحدات"><span class="back-ico" aria-hidden="true">→</span></a>
+    </nav>
+    <header class="page-head">
+        <h1 class="page-title">Unit 7</h1>
+        <p class="page-brand" dir="ltr" lang="en">Learn. Practice. Master.</p>
+        <div class="brand-rule" aria-hidden="true"></div>
+    </header>
+
+    <section class="sec">
+        <h2 class="sec-title">الدروس</h2>
+        <div class="lesson-grid">
+            <!-- new lesson: copy this block, change the text and the href to its folder -->
+            <a class="lesson-tile" href="../airport/">
+                <span class="lesson-badge" aria-hidden="true">✈</span>
+                <span class="lesson-body">
+                    <span class="lesson-row">
+                        <span class="lesson-title" lang="en">Airport</span>
+                    </span>
+                    <span class="lesson-meta" lang="en">Lesson 1</span>
+                </span>
+                <span class="lesson-go" aria-hidden="true">›</span>
+            </a>
+            <a class="lesson-tile" href="../japan/">
+                <span class="lesson-badge" aria-hidden="true">⛩︎</span>
+                <span class="lesson-body">
+                    <span class="lesson-row">
+                        <span class="lesson-title" lang="en">My First Trip to Japan</span>
+                    </span>
+                    <span class="lesson-meta" lang="en">Lesson 2</span>
+                </span>
+                <span class="lesson-go" aria-hidden="true">›</span>
+            </a>
+        </div>
+    </section>
+</main>
+
+<script>
+(function () {
+    'use strict';
+    if (!('serviceWorker' in navigator)) return;
+    window.addEventListener('load', function () {
+        navigator.serviceWorker.register('sw.js').catch(function () { /* offline cache is a bonus */ });
+    });
+}());
+</script>
+</body>
+</html>
