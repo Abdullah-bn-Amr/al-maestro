@@ -87,29 +87,39 @@ body { background: #ffffff; }
     touch-action: manipulation;
 }
 
+/* the double-tap skip amount: a small circle in the middle of the half that was tapped,
+   laid over the film itself so it lands in the same place in fullscreen */
 .apt-flash {
     position: absolute;
-    inset: 0;
     display: grid;
-    place-items: center;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    justify-items: center;
     pointer-events: none;
+    z-index: 6;
+    direction: ltr;
     animation: apt-flash 620ms ease forwards;
 }
-.apt-flash span {
-    padding: 8px 14px;
-    border-radius: 999px;
-    background: rgba(6, 16, 51, 0.72);
+.apt-skip {
+    grid-column: 1;
+    display: grid;
+    place-items: center;
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    background: rgba(0, 0, 0, 0.42);
+    -webkit-backdrop-filter: blur(6px) saturate(1.05);
+    backdrop-filter: blur(6px) saturate(1.05);
     color: #ffffff;
-    font-size: 1rem;
-    font-weight: 700;
-    letter-spacing: 0.02em;
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", Arial, sans-serif;
+    font-size: 17px;
+    font-weight: 800;
+    line-height: 1;
+    letter-spacing: -0.01em;
 }
-.apt-flash-forward span { animation: apt-slide-right 620ms ease forwards; }
-.apt-flash-back span { animation: apt-slide-left 620ms ease forwards; }
+.apt-flash-forward .apt-skip { grid-column: 2; }
 
 @keyframes apt-flash { 0% { opacity: 0; } 20% { opacity: 1; } 70% { opacity: 1; } 100% { opacity: 0; } }
-@keyframes apt-slide-right { from { transform: translateX(-10px); } to { transform: translateX(10px); } }
-@keyframes apt-slide-left { from { transform: translateX(10px); } to { transform: translateX(-10px); } }
 
 /* ---------- compact control bar ---------- */
 .apt-bar {
@@ -781,7 +791,7 @@ body {
                     <source src="video.mp4" type="video/mp4">
                 </video>
                 <button type="button" class="apt-play-big" id="bigPlay" aria-label="تشغيل"><span aria-hidden="true">▶</span></button>
-                <div class="apt-flash" id="flash" hidden><span></span></div>
+                <div class="apt-flash" id="flash" hidden><div class="apt-skip"></div></div>
             </div>
             <div class="apt-bar">
                 <input class="apt-progress" id="progress" type="range" dir="ltr" min="0" max="0" step="0.1" value="0" aria-label="شريط التقدم">
@@ -1138,7 +1148,7 @@ body {
     var blur = document.getElementById('blur');
     var bigPlay = document.getElementById('bigPlay');
     var flash = document.getElementById('flash');
-    var flashLabel = flash.querySelector('span');
+    var flashLabel = flash.querySelector('.apt-skip');
     var progress = document.getElementById('progress');
     var playBtn = document.getElementById('playBtn');
     var playIcon = playBtn.querySelector('span');
@@ -1195,11 +1205,29 @@ body {
     }
 
     function showFlash(dir) {
-        flashLabel.textContent = dir === 'forward' ? '+10s' : '−10s';
+        var box = videoBox();
+        flash.style.left = box.left + 'px';
+        flash.style.top = box.top + 'px';
+        flash.style.width = box.width + 'px';
+        flash.style.height = box.height + 'px';
+        flashLabel.textContent = dir === 'forward' ? '+5' : '−5';
         flash.className = 'apt-flash apt-flash-' + dir;
         flash.hidden = false;
         if (flashTimer) window.clearTimeout(flashTimer);
         flashTimer = window.setTimeout(function () { flash.hidden = true; }, 650);
+    }
+
+    /* where the film actually sits inside the stage: object-fit contain leaves bars,
+       and the amount has to land on the picture, not on the bars, in fullscreen too */
+    function videoBox() {
+        var sr = stage.getBoundingClientRect();
+        var vw = video.videoWidth || 0;
+        var vh = video.videoHeight || 0;
+        if (!vw || !vh) return { left: 0, top: 0, width: sr.width, height: sr.height };
+        var scale = Math.min(sr.width / vw, sr.height / vh);
+        var w = vw * scale;
+        var h = vh * scale;
+        return { left: (sr.width - w) / 2, top: (sr.height - h) / 2, width: w, height: h };
     }
 
     video.addEventListener('timeupdate', paintTime);
@@ -1329,11 +1357,11 @@ body {
         if (isDouble) {
             if (singleTap) { window.clearTimeout(singleTap); singleTap = null; }
             if (x > rect.width * 0.55) {
-                video.currentTime = Math.min(video.duration || 0, video.currentTime + 10);
+                video.currentTime = Math.min(video.duration || 0, video.currentTime + 5);
                 showFlash('forward');
                 buzz([10, 30, 10]);
             } else if (x < rect.width * 0.45) {
-                video.currentTime = Math.max(0, video.currentTime - 10);
+                video.currentTime = Math.max(0, video.currentTime - 5);
                 showFlash('back');
                 buzz([10, 30, 10]);
             }
