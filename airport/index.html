@@ -123,6 +123,53 @@ body { background: #ffffff; }
 
 @keyframes apt-flash { 0% { opacity: 0; } 20% { opacity: 1; } 70% { opacity: 1; } 100% { opacity: 0; } }
 
+/* ---------- fullscreen: the white bar steps aside for a thin line and a small button ---------- */
+.apt-mini {
+    position: absolute;
+    display: none;
+    pointer-events: none;
+    z-index: 5;
+}
+.apt-mini.is-on { display: block; }
+.apt-mini-track {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 3px;
+    border-radius: 2px;
+    background: rgba(255, 255, 255, 0.26);
+    overflow: hidden;
+}
+.apt-mini-fill {
+    width: 0;
+    height: 100%;
+    background: #2F6BFF;
+    box-shadow: 0 0 6px rgba(47, 107, 255, 0.75);
+}
+.apt-mini-play {
+    position: absolute;
+    left: 10px;
+    bottom: 12px;
+    display: grid;
+    place-items: center;
+    width: 34px;
+    height: 34px;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: rgba(6, 16, 51, 0.42);
+    -webkit-backdrop-filter: blur(4px);
+    backdrop-filter: blur(4px);
+    color: #ffffff;
+    font-size: 13px;
+    line-height: 1;
+    pointer-events: auto;
+    -webkit-tap-highlight-color: transparent;
+}
+.apt-mini-play:active { transform: scale(0.94); }
+.apt-mini-play:focus-visible { outline: 2px solid #ffffff; outline-offset: 2px; }
+
 /* ---------- compact control bar ---------- */
 .apt-bar {
     display: block;
@@ -785,6 +832,10 @@ body {
                 </video>
                 <button type="button" class="apt-play-big" id="bigPlay" aria-label="تشغيل"><span aria-hidden="true">▶</span></button>
                 <div class="apt-flash" id="flash" hidden><div class="apt-skip"></div></div>
+                <div class="apt-mini" id="mini">
+                    <button type="button" class="apt-mini-play" id="miniPlay" aria-label="تشغيل"><span aria-hidden="true">▶</span></button>
+                    <div class="apt-mini-track"><div class="apt-mini-fill" id="miniFill"></div></div>
+                </div>
             </div>
             <div class="apt-bar">
                 <input class="apt-progress" id="progress" type="range" dir="ltr" min="0" max="0" step="0.1" value="0" aria-label="شريط التقدم">
@@ -1142,6 +1193,13 @@ body {
     var bigPlay = document.getElementById('bigPlay');
     var flash = document.getElementById('flash');
     var flashLabel = flash.querySelector('.apt-skip');
+    var bar = document.querySelector('.apt-bar');
+    var mini = document.getElementById('mini');
+    var miniPlay = document.getElementById('miniPlay');
+    var miniIcon = miniPlay.querySelector('span');
+    var miniFill = document.getElementById('miniFill');
+    var immersive = false;   /* fullscreen, or the tall stand-in when the phone blocks it */
+    var barShown = true;     /* fullscreen only: is the white bar on screen right now */
     var progress = document.getElementById('progress');
     var playBtn = document.getElementById('playBtn');
     var playIcon = playBtn.querySelector('span');
@@ -1178,13 +1236,15 @@ body {
         if (document.activeElement !== progress) progress.value = String(t);
         var pct = d ? Math.min(100, (t / d) * 100) : 0;
         progress.style.setProperty('--p', pct + '%');
+        miniFill.style.width = pct + '%';
     }
 
     function paintPlaying() {
         var playing = !video.paused && !video.ended;
         playIcon.textContent = playing ? '❚❚' : '▶';
         playBtn.setAttribute('aria-label', playing ? 'إيقاف مؤقت' : 'تشغيل');
-        bigPlay.style.display = playing ? 'none' : 'grid';
+        miniIcon.textContent = playing ? '❚❚' : '▶';
+        bigPlay.style.display = (playing || immersive) ? 'none' : 'grid';
         paintTime();
     }
 
@@ -1221,6 +1281,29 @@ body {
         var w = vw * scale;
         var h = vh * scale;
         return { left: (sr.width - w) / 2, top: (sr.height - h) / 2, width: w, height: h };
+    }
+
+    /* fullscreen keeps only a thin progress line and a small play button on the film;
+       one tap brings the whole white bar back, another tap puts it away again */
+    function paintChrome() {
+        var hideBar = immersive && !barShown;
+        bar.style.display = hideBar ? 'none' : '';
+        mini.classList.toggle('is-on', hideBar);
+        if (hideBar) {
+            var box = videoBox();
+            mini.style.left = box.left + 'px';
+            mini.style.top = box.top + 'px';
+            mini.style.width = box.width + 'px';
+            mini.style.height = box.height + 'px';
+        }
+        bigPlay.style.display = (immersive || (!video.paused && !video.ended)) ? 'none' : 'grid';
+    }
+
+    function setImmersive(on) {
+        immersive = !!on;
+        barShown = !immersive;
+        paintChrome();
+        if (immersive) window.setTimeout(paintChrome, 160);
     }
 
     video.addEventListener('timeupdate', paintTime);
@@ -1334,6 +1417,7 @@ body {
         }
         big = !big;
         player.classList.toggle('is-big', big);
+        setImmersive(big);
         buzz(10);
     }
 
@@ -1343,6 +1427,7 @@ body {
         var on = isFullscreen() || big;
         fsIcon.textContent = on ? '✕' : '⛶';
         fsBtn.setAttribute('aria-label', on ? 'خروج من ملء الشاشة' : 'ملء الشاشة');
+        setImmersive(on);
     });
 
     video.addEventListener('pointerup', function (event) {
@@ -1367,8 +1452,22 @@ body {
             tapRef = { time: now, x: x };
             if (singleTap) window.clearTimeout(singleTap);
             /* wait a touch longer than the double-tap window, so a single tap never eats the second one */
-            singleTap = window.setTimeout(function () { togglePlay(); singleTap = null; }, 470);
+            singleTap = window.setTimeout(function () {
+                if (immersive) { barShown = !barShown; paintChrome(); }
+                else togglePlay();
+                singleTap = null;
+            }, 470);
         }
+    });
+
+
+    miniPlay.addEventListener('click', function (event) {
+        event.stopPropagation();
+        togglePlay();
+    });
+
+    window.addEventListener('resize', function () {
+        if (immersive) paintChrome();
     });
 
     setRate(1);
