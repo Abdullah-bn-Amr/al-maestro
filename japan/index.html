@@ -118,6 +118,8 @@ body { background: #ffffff; }
     letter-spacing: -0.01em;
 }
 .apt-flash-forward .apt-skip { grid-column: 2; }
+/* the base rule sets display: grid, which beats the browser's own [hidden] rule */
+.apt-flash[hidden] { display: none; }
 
 @keyframes apt-flash { 0% { opacity: 0; } 20% { opacity: 1; } 70% { opacity: 1; } 100% { opacity: 0; } }
 
@@ -594,7 +596,9 @@ body { background: #ffffff; }
 @media (prefers-reduced-motion: reduce) {
     .apt-dialog[open] { animation-duration: 160ms; }
     .apt-dialog-body > img { animation: none; }
-    .apt-flash, .apt-flash span { animation-duration: 1ms; }
+    /* the skip amount is information, not decoration: with reduced motion it stays fully
+       drawn and the 650ms timer hides it, instead of a 1ms fade that lands on opacity 0 */
+    .apt-flash { animation: none; opacity: 1; }
     .apt-tile, .apt-tile img { transition: none; }
 }
 
