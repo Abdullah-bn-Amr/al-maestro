@@ -341,15 +341,23 @@ body {
     font-family: "Noto Naskh Arabic", "Noto Sans Arabic", "Geeza Pro", "Segoe UI", system-ui, sans-serif;
 }
 .ex-correct {
+    margin: 0 0 12px;
+    padding: 10px 12px;
+    border: 1px solid rgba(30, 158, 90, 0.28);
+    border-radius: 12px;
+    background: #EFFAF3;
+}
+.ex-correct-head {
     display: flex;
     align-items: center;
     gap: 8px;
     flex-wrap: wrap;
-    margin: 0 0 12px;
-    padding: 9px 12px;
-    border: 1px solid rgba(30, 158, 90, 0.28);
-    border-radius: 12px;
-    background: #EFFAF3;
+}
+.ex-why-ok {
+    margin: 7px 0 0;
+    font-size: 0.97rem;
+    line-height: 1.9;
+    color: #1F4A33;
 }
 .ex-tag {
     display: inline-flex;
@@ -524,7 +532,8 @@ var QUESTIONS = [
 "0": "دليل سياحي للمعالم والأماكن، وموظف الطيران لا يسلمه لك عند الشباك للدخول للبوابة.",
 "2": "هدية تذكارية تشتريها من السفر، وليست مستنداً يسمح بالصعود للطائرة.",
 "3": "تأشيرة دخول تستخرجها من السفارة قبل السفر، وليست البطاقة التي تستلمها من شباك تسجيل الوصول (check-in counter)."
-}
+},
+"ok": "boarding pass هي البطاقة التي تصدرها شركة الطيران عند تسجيل الوصول (check-in)، وهي التي تسمح لك بالمرور إلى البوابة."
 },
 {
 "q": "Passengers are only allowed one small ______ bag inside the aircraft cabin; larger suitcases must be checked in.",
@@ -539,7 +548,8 @@ var QUESTIONS = [
 "1": "تعني تسجيل الوصول (أو الحقائب الكبيرة التي تُسلّم لمخزن الطائرة)، بينما الجملة تتحدث عن الحقيبة الصغيرة المسموح بها داخل المقصورة.",
 "2": "اسم بمعنى المغادرة، لا يصف نوع الحقيبة.",
 "3": "مبنى الركاب في المطار، وهو مكان وليس صفة للحقيبة."
-}
+},
+"ok": "carry-on هي الحقيبة الصغيرة اليدوية التي يُسمح بأخذها معك داخل مقصورة الطائرة."
 },
 {
 "q": "Cairo International Airport is always ______ with thousands of travelers rushing to catch their flights.",
@@ -554,7 +564,8 @@ var QUESTIONS = [
 "0": "مهجور أو خالٍ تماماً، وهذا عكس المعنى لأن الجملة تذكر وجود آلاف المسافرين.",
 "1": "ساري المفعول، وتُستخدم لوصف المستندات كجواز السفر وليس المطارات.",
 "3": "مُحبط، وهي صفة تصف مشاعر الأشخاص لا حركة المطار."
-}
+},
+"ok": "bustling تعني مليئاً بالحركة والنشاط، وهذا وصف دقيق لمطار يزدحم بآلاف المسافرين."
 },
 {
 "q": "Due to strict security ______, liquids in containers larger than 100 ml are not permitted through the checkpoint.",
@@ -569,7 +580,8 @@ var QUESTIONS = [
 "0": "وسائل رفاهية وفخامة، لا علاقة لها بقوانين التفتيش ومنع السوائل.",
 "1": "إعلانات (مثل إعلانات مواعيد الرحلات)، وليست القواعد التي تمنع مرور السوائل.",
 "3": "وجهات السفر، ومعناها غير مناسب لسياق التفتيش الأمني."
-}
+},
+"ok": "restrictions هي القواعد الرسمية التي تحدّ مما يُسمح بحمله أو بمروره، مثل السوائل."
 },
 {
 "q": "We waited comfortably in the ______ for two hours until our flight to London was called.",
@@ -584,7 +596,8 @@ var QUESTIONS = [
 "0": "نقطة التفتيش الأمني للمرور والفحص السريع فقط، لا للانتظار المريح لساعتين.",
 "2": "منطقة استلام الحقائب وتكون بعد الوصول، لا قبل النداء على رحلة المغادرة.",
 "3": "مكتب فحص وختم الجوازات، وليس صالة انتظار."
-}
+},
+"ok": "departure lounge هي صالة الانتظار بعد التفتيش الأمني التي يجلس فيها المسافرون حتى يُنادى على رحلتهم."
 },
 {
 "q": "Clear digital signs helped the first-time traveler ______ the huge airport terminal without getting lost.",
@@ -599,7 +612,8 @@ var QUESTIONS = [
 "1": "يبدّل شيئاً بآخر (مثل تبديل المقاعد)، لا يناسب فكرة إيجاد الطريق داخل مبنى المطار.",
 "2": "يلتقط أو يمسك بسرعة، لا يُستخدم للتنقل داخل الأماكن.",
 "3": "يقلل، ومعناه بعيد تماماً عن السياق."
-}
+},
+"ok": "navigate تعني يهتدي إلى الطريق داخل مكان كبير أو معقّد مثل مبنى المطار."
 },
 {
 "q": "Before you travel abroad, make sure your passport is still ______ for at least six months.",
@@ -614,7 +628,8 @@ var QUESTIONS = [
 "0": "مُجهِد ومسبب للتوتر، لا يصف صلاحية جواز السفر.",
 "2": "مُعبأ أو مزدحم، وتُستخدم للحقائب أو الأماكن لا للمستندات.",
 "3": "طاغٍ أو يفوق الاحتمال، ولا تُستخدم لصلاحية الجواز."
-}
+},
+"ok": "valid تعني ساري المفعول وغير منتهٍ، وهذا ما يجب أن يكون عليه جواز السفر قبل السفر."
 },
 {
 "q": "The airline staff announced a three-hour ______ because of the sudden sandstorm.",
@@ -629,7 +644,8 @@ var QUESTIONS = [
 "0": "توقيت، لا يُقال \"أعلنوا توقيتاً لمدة ثلاث ساعات\" بسبب عاصفة، بل \"تأخيراً\".",
 "2": "فخامة، عكس سياق العاصفة الرملية تماماً.",
 "3": "مسار أو رصيف قطار، لا يتناسب مع مدة زمنية معلنة من شركة طيران."
-}
+},
+"ok": "delay تعني المدة التي تتأخر بها الرحلة عن موعدها، والعاصفة الرملية سبب منطقي لهذا التأخير."
 },
 {
 "q": "Passengers with young children and elderly travelers were invited to ______ the plane first.",
@@ -644,7 +660,8 @@ var QUESTIONS = [
 "0": "يغادر المكان (depart from)، وليس الفعل المخصص للصعود على متن الطائرة (board the plane).",
 "1": "يثبت بالدليل، لا علاقة له بركوب الطائرة.",
 "3": "يفحص، وهو دور موظف الأمن أو الجمارك لا الركاب."
-}
+},
+"ok": "board تعني يصعد على متن الطائرة أو السفينة أو القطار."
 },
 {
 "q": "While waiting at the gate, Hazem decided to ______ a conversation with an elderly tourist sitting beside him.",
@@ -659,7 +676,8 @@ var QUESTIONS = [
 "1": "يتضح أن أو ينتهي به الأمر، لا يتلازم مع a conversation.",
 "2": "يسجّل الوصول في المطار أو الفندق، ولا يرتبط ببدء حديث.",
 "3": "يرمي أو يتخلص من، معنى غير منطقي مع محادثة."
-}
+},
+"ok": "strike up a conversation تعبير ثابت (collocation) يعني يبدأ حديثاً مع شخص."
 },
 {
 "q": "When Karim reached the passport counter and realized his wallet was missing, his ______, knowing he might miss his international flight.",
@@ -674,7 +692,8 @@ var QUESTIONS = [
 "0": "تركيب خاطئ؛ التعبير هو go with the flow (يتأقلم بهدوء) ويأتي مع الشخص نفسه، كما أن السياق هنا قلق وصدمة لا تأقلم.",
 "2": "تحريف خاطئ للتعبير be in hot water (يكون في مأزق)، ولا يُقال حرفياً إن \"ماءه سخن\".",
 "3": "تركيب غير صحيح لغوياً وغير مناسب للمعنى، لأن strike up a conversation تعني يبدأ محادثة."
-}
+},
+"ok": "someone's heart sinks تعبير اصطلاحي يعني يشعر بخيبة أمل أو قلق مفاجئ."
 },
 {
 "q": "Because the booking system suffered a technical ______, two passengers were mistakenly assigned the same window seat.",
@@ -689,7 +708,8 @@ var QUESTIONS = [
 "0": "خطأ شخصي بشري ناتج عن سهو أو تقدير خاطئ، بينما الخطأ البرمجي أو التقني في الأنظمة يأخذ technical error.",
 "1": "عيب تصنيعي أو مسؤولية/لوم، واللفظ الدقيق المقرر في المنهج للأخطاء التقنية والمعلوماتية هو error.",
 "3": "ذنب أو شعور بالذنب، ولا صلة له بأنظمة الحجز."
-}
+},
+"ok": "error هي الكلمة المستخدمة للأخطاء التقنية في الأنظمة والبيانات، بخلاف mistake التي هي خطأ بشري."
 },
 {
 "q": "Rather than panicking over the unexpected cancellation, experienced travelers prefer to ______ and use the extra hours productively.",
@@ -704,7 +724,8 @@ var QUESTIONS = [
 "0": "يكون في ورطة أو مأزق، وهو عكس ما يفضله المسافر الخبير.",
 "2": "تعبير غير دقيق هنا (المعروف lose track of بمعنى يفقد المتابعة أو التركيز)، ولا يعبر عن التأقلم الإيجابي.",
 "3": "يصنع كارثة، وهو عكس المعنى المقصود تماماً."
-}
+},
+"ok": "go with the flow تعبير اصطلاحي يعني يتقبّل الظروف بهدوء دون توتر."
 },
 {
 "q": "Although you buy a flight ______ weeks in advance, you cannot pass through the departure gate without a printed or digital ______.",
@@ -719,7 +740,8 @@ var QUESTIONS = [
 "0": "عكس الترتيب الصحيح؛ أنت تشتري التذكرة (ticket) قبل السفر بأسابيع، وتستلم بطاقة الصعود (boarding pass) عند تسجيل الوصول لدخول البوابة.",
 "1": "لا أحد \"يشتري\" مبنى ركاب (terminal).",
 "3": "لا تُشترى تأشيرة باسم flight visa، ولا يُمر من بوابة المغادرة بدليل سياحي (guidebook)."
-}
+},
+"ok": "أنت تشتري التذكرة (ticket) أولاً، ثم تستلم بطاقة الصعود (boarding pass) بعد تسجيل الوصول، وهي ما تحتاجه لدخول البوابة."
 },
 {
 "q": "Trying to carry restricted items past airport security will land any passenger ______, leading to serious delays or even legal questioning.",
@@ -734,7 +756,8 @@ var QUESTIONS = [
 "1": "تركيب خاطئ لغوياً (الأصل go with the flow ومعناه التأقلم، لا الوقوع في مشكلة).",
 "2": "في صالة الانتظار، وهي مكان مريح لا يتماشى مع التأخير والمساءلة القانونية.",
 "3": "في فخامة ورفاهية، عكس العواقب السلبية المذكورة في الجملة."
-}
+},
+"ok": "in hot water تعبير اصطلاحي يعني في ورطة أو مشكلة خطيرة."
 },
 {
 "q": "By the time we reached Gate 14, the plane ______ off.",
@@ -749,7 +772,8 @@ var QUESTIONS = [
 "0": "مضارع تام، لا يتوافق زمنياً مع الماضي البسيط (reached) بعد By the time.",
 "2": "ماضي مستمر، بينما المقصود مع By the time وalready أن الإقلاع اكتمل بالفعل قبل الوصول.",
 "3": "مضارع بسيط، خطأ زمني لأن الحدثين في الماضي."
-}
+},
+"ok": "بعد By the time مع الماضي البسيط نستخدم الماضي التام للحدث الأسبق الذي اكتمل قبل الوصول إلى البوابة."
 },
 {
 "q": "The passengers were exhausted because they ______ in the security queue for over two hours.",
@@ -764,7 +788,8 @@ var QUESTIONS = [
 "1": "مضارع تام مستمر، لا يتوافق مع الزمن الماضي في بداية الجملة (were exhausted).",
 "2": "ماضي بسيط، لا يبرز فكرة الاستمرار لفترة طويلة (for over two hours) قبل ظهور أثر الإرهاق في الماضي.",
 "3": "مبني للمجهول، وهو خطأ لأن الركاب هم الفاعل والفعل stand هنا لازم لا يُبنى للمجهول."
-}
+},
+"ok": "الماضي التام المستمر يبرز مدة استمرار الحدث (for over two hours) قبل حالة في الماضي، وهي إرهاق الركاب."
 },
 {
 "q": "After ______ his luggage at the counter, Omar headed straight to passport control.",
@@ -779,7 +804,8 @@ var QUESTIONS = [
 "0": "ماضي تام بدون فاعل؛ لا يجوز وضع had + P.P. بعد After مباشرة إلا بوجود فاعل (After he had checked).",
 "1": "فعل ماضٍ/تصريف ثالث بدون فاعل، وبعد After بدون فاعل في المبني للمعلوم نستخدم V-ing فقط.",
 "3": "مضارع بسيط، يتنافى زمنياً مع الشق الثاني الماضي (headed)."
-}
+},
+"ok": "بعد After بدون فاعل مباشر نستخدم V-ing، فتصبح After checking."
 },
 {
 "q": "As soon as the pilot ______ the safety instructions, the flight attendants prepared the cabin for takeoff.",
@@ -794,7 +820,8 @@ var QUESTIONS = [
 "1": "مضارع تام، لا يرتبط مع ماضٍ بسيط (prepared) في الجملة الثانية.",
 "2": "مضارع بسيط، خطأ زمني لأن الجملة في الماضي.",
 "3": "ماضي مستمر، يفيد تقاطع حدثين، بينما As soon as هنا تفيد اكتمال التعليمات أولاً ثم تجهيز الكابينة فوراً."
-}
+},
+"ok": "مع As soon as يأخذ الحدث الأول الماضي التام (had finished)، ويأخذ الحدث الثاني الماضي البسيط (prepared)."
 },
 {
 "q": "She didn't leave the baggage claim area until she ______ all three of her suitcases.",
@@ -809,7 +836,8 @@ var QUESTIONS = [
 "0": "مضارع بسيط، لا يتوافق مع الماضي المنفي (didn't leave).",
 "1": "مضارع تام، لا يأتي بعد until مع جملة أولى في الماضي.",
 "3": "ماضي مستمر، والمعنى المقصود أنها لم تغادر إلا بعد الانتهاء التام من جمع حقائبها الثلاث، لا أثناء جمعها."
-}
+},
+"ok": "الماضي البسيط المنفي مع until يأتي بعده الماضي التام للحدث الذي اكتمل قبل المغادرة."
 },
 {
 "q": "Hardly ______ the departure lounge when the airline announced a sudden gate change.",
@@ -824,7 +852,8 @@ var QUESTIONS = [
 "0": "ترتيب جملة عادية بدون إقلاب، وهذا خطأ لأن الجملة تبدأ بـ Hardly.",
 "2": "خطأ تركيبي؛ لأن did يجب أن يتبعها المصدر (enter) لا التصريف الثاني (entered).",
 "3": "ماضٍ بسيط بدون إقلاب، وهو مخالف لقاعدة الإقلاب مع Hardly في أول الجملة."
-}
+},
+"ok": "عند بدء الجملة بـ Hardly يحدث إقلاب: Hardly + had + الفاعل + P.P. ... when."
 },
 {
 "q": "Before they moved to Tokyo, they ______ each other for more than ten years.",
@@ -839,7 +868,8 @@ var QUESTIONS = [
 "0": "ماضٍ تام مستمر، والفعل know من أفعال الحالة (stative verbs) التي لا تُستخدم في الأزمنة المستمرة حتى مع for.",
 "1": "ماضٍ مستمر، خطأ لنفس السبب (فعل حالة لا يقبل الاستمرار) ولا يعبّر عن أقدمية ممتدة قبل حدث ماضٍ.",
 "3": "مضارع تام، لا يتوافق زمنياً مع الماضي (Before they moved)."
-}
+},
+"ok": "الفعل know من أفعال الحالة (stative verbs) فلا يُستخدم في الأزمنة المستمرة حتى مع for، والصحيح had known."
 },
 {
 "q": "By the time the flight finally boarded, Nadia ______ four cups of coffee to stay awake.",
@@ -854,7 +884,8 @@ var QUESTIONS = [
 "0": "ماضٍ تام مستمر، لكن ذكر عدد أو كمية مكتملة (four cups) يمنع الاستمرار ويوجب الماضي التام البسيط.",
 "2": "ماضٍ مستمر، يعطي معنى غير منطقي وكأنها تشرب الكؤوس الأربعة في نفس اللحظة.",
 "3": "مضارع تام، يتعارض زمنياً مع الماضي (boarded)."
-}
+},
+"ok": "ذكر عدد محدد (four cups) يوجب الماضي التام البسيط (had drunk) لا المستمر."
 },
 {
 "q": "______ thoroughly by the customs officers, the suspicious suitcase was finally cleared.",
@@ -869,7 +900,8 @@ var QUESTIONS = [
 "0": "صيغة مبني للمعلوم، تجعل المعنى أن \"الحقيبة هي التي فحصت\"، وهذا مستحيل منطقياً.",
 "2": "مبني للمعلوم (V-ing)، يقع في نفس الخطأ بجعل الحقيبة هي الفاعل، ولا يبرز اكتمال الفحص قبل السماح بمرورها.",
 "3": "مبني للمعلوم أيضاً؛ وحتى تصبح صحيحة للمجهول كان يجب أن تكون After being examined."
-}
+},
+"ok": "الحقيبة هي التي فُحصت، أي مبني للمجهول، فالصحيح Having been + P.P. أي Having been examined."
 },
 {
 "q": "The security officer refused to let the passenger proceed ______ he had shown a valid boarding pass.",
@@ -884,7 +916,8 @@ var QUESTIONS = [
 "0": "تجعل المعنى عكسياً تماماً (\"رفض أن يسمح له بالمرور بعد أن أظهر بطاقة صعود سارية\").",
 "1": "يتبعها الحدث الثاني (ماضٍ بسيط) لا الحدث الأول (had shown)، كما أن المعنى يختل مع الفعل refused.",
 "3": "تعني \"بمجرد أن\"، فتعطي معنى غير منطقي (\"رفض مروره بمجرد إظهار البطاقة السارية\")."
-}
+},
+"ok": "الفعل refused يحمل معنى النفي، ولهذا يتلازم مع until + الماضي التام."
 },
 {
 "q": "Not until the plane had landed safely in Tokyo ______ that he had left his guidebook on the seat back in Cairo.",
@@ -899,7 +932,8 @@ var QUESTIONS = [
 "0": "ترتيب عادي بدون إقلاب، وهذا خطأ لأن البدء بـ Not until يوجب الإقلاب في الجملة الرئيسية الثانية.",
 "1": "خطأ في ترتيب الأزمنة؛ لأن الهبوط حدث أولاً (had landed) ثم تلاه الإدراك (الحدث الثاني)، فيجب أن يكون ماضياً بسيطاً مقلوباً لا ماضياً تاماً.",
 "3": "الفعل realize فعل إدراك لحظي لا يُستخدم عادة في الاستمرار، كما أن الإدراك هنا حدث مفاجئ عقب الهبوط."
-}
+},
+"ok": "مع Not until يقع الإقلاب في الجملة الرئيسية (did Hazem realize) وليس بعد Not until نفسها."
 },
 {
 "q": "Having checked in online two hours earlier, ______.",
@@ -914,7 +948,8 @@ var QUESTIONS = [
 "0": "خطأ الفاعل المعلق (Dangling Modifier)؛ لأن الاسم بعد الفاصلة مباشرة (the long queue) يصبح هو الفاعل المفترض لـ Having checked in، والطابور لا يسجّل أونلاين.",
 "2": "نفس خطأ الفاعل المعلق، لوجود الضمير غير الشخصي it بعد الفاصلة بدلاً من Salma.",
 "3": "نفس الخطأ، لأن بطاقة الصعود ليست هي من قام بتسجيل الوصول أونلاين."
-}
+},
+"ok": "الاسم بعد الفاصلة يجب أن يكون هو من قام بـHaving checked in، أي Salma، وإلا وقعنا في خطأ الفاعل المعلق (Dangling Modifier)."
 },
 {
 "q": "No sooner ______ than the passengers rushed toward Gate 7.",
@@ -929,7 +964,8 @@ var QUESTIONS = [
 "0": "مبنية للمجهول بشكل صحيح، لكنها بدون إقلاب رغم بدء الجملة بـ No sooner.",
 "1": "فيها إقلاب صحيح، لكنها مبنية للمعلوم فتجعل \"الصعود للطائرة\" هو الفاعل الذي أعلن، وهذا خطأ في المعنى.",
 "3": "خطأ مزدوج؛ أولاً لأنها مبنية للمعلوم، وثانياً لأن بعد did يجب استخدام المصدر لا announced."
-}
+},
+"ok": "الصيغة المبنية للمجهول مع الإقلاب: No sooner + had + الفاعل + been + P.P. + than، لأن الصعود هو ما أُعلن."
 },
 {
 "q": "It wasn't until I had passed through the metal detector ______ my keys were still in my pocket.",
@@ -944,7 +980,8 @@ var QUESTIONS = [
 "0": "فخ الإقلاب؛ لأن الإقلاب يحدث عند البدء بـ Not until مباشرة، أما في جملة التوكيد (It wasn't until ... that) فلا يحدث إقلاب أبداً.",
 "1": "خطأ تركيبي شائع؛ فالرابط الثابت مع It wasn't until هو that وليس when.",
 "3": "خطأ لأن than خاصة بـ No sooner، لا بـ It wasn't until."
-}
+},
+"ok": "في جملة التوكيد It wasn't until ... that يبقى الترتيب عادياً بدون إقلاب، والصحيح that I realized."
 },
 {
 "q": "Only after ______ for nearly an hour did the travelers learn that their connecting flight had been re-routed.",
@@ -959,7 +996,8 @@ var QUESTIONS = [
 "0": "إقلاب في المكان الخطأ؛ لأن الإقلاب مع Only after يقع في الجملة الرئيسية فقط (وقد وقع بالفعل في did the travelers learn)، فلا يجوز الإقلاب داخل جملة Only after نفسها.",
 "2": "يقع في نفس خطأ الإقلاب المزدوج بعد Only after مباشرة، بالإضافة إلى أن الماضي التام المستمر أدق مع مدة for nearly an hour قبل حدث ماضٍ.",
 "3": "خطأ مزدوج؛ إقلاب غير مسموح به بعد Only after مباشرة، والماضي البسيط لا يبرز استمرار الانتظار لقرابة ساعة قبل معرفتهم بالخبر"
-}
+},
+"ok": "الإقلاب مع Only after وقع بالفعل في الجملة الرئيسية (did the travelers learn)، فتبقى جملة Only after بترتيب عادي: they had been waiting."
 }
 ];
 
@@ -1197,7 +1235,8 @@ function renderReview() {
     buildOptions(el.rOpts, q, 'review');
     paintOptions(el.rOpts, ridx);
 
-    var html = '<p class="ex-correct"><span class="ex-tag">' + CHECK_SVG + 'الإجابة الصحيحة</span><b class="ex-answer">' + LETTERS[q.a] + ') ' + escapeHtml(q.o[q.a]) + '</b></p>';
+    var html = '<div class="ex-correct"><div class="ex-correct-head"><span class="ex-tag">' + CHECK_SVG + 'الإجابة الصحيحة</span><b class="ex-answer">' + LETTERS[q.a] + ') ' + escapeHtml(q.o[q.a]) + '</b></div>';
+    html += '<p class="ex-why-ok">' + arabic(q.ok) + '</p></div>';
     html += '<ul class="ex-list">';
     for (var k = 0; k < 4; k++) {
         if (k === q.a) continue;
