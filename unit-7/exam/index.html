@@ -314,6 +314,13 @@ body {
 }
 .score-sub { margin: 0; font-size: 0.98rem; font-weight: 700; color: var(--apt-ink-2); direction: ltr; }
 
+.saved-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin: 18px 0 0;
+}
+
 /* ---------- review ---------- */
 .chip {
     display: inline-flex;
@@ -461,7 +468,7 @@ body {
 
     <!-- 1. welcome -->
     <section class="sec" id="screen-welcome">
-        <div class="card" dir="ltr" lang="en">
+        <div class="card" id="welcome-new" dir="ltr" lang="en">
             <p class="welcome-lead">Welcome. This is the Unit 7 exam: <b>30 questions</b> on the vocabulary and the grammar of the unit. Take your time, there is no timer.</p>
             <ul class="how">
                 <li>Tap one answer. A <b>green</b> frame means correct, a <b>red</b> frame means wrong, and the exam moves on to the next question by itself.</li>
@@ -470,6 +477,15 @@ body {
                 <li>After question 30, tap <b>Show results</b> to see your score and go through every question with its explanation.</li>
             </ul>
             <button class="btn btn-primary btn-block" type="button" id="start-btn">Start the exam</button>
+        </div>
+        <div class="card score-card" id="welcome-saved" dir="ltr" lang="en" hidden>
+            <p class="score-label">First attempt</p>
+            <p class="score" id="saved-score">0 / 30</p>
+            <p class="score-sub" id="saved-meta"></p>
+            <div class="saved-actions">
+                <button class="btn btn-primary btn-block" type="button" id="review-saved">Review my first attempt</button>
+                <button class="btn btn-ghost btn-block" type="button" id="retake">Retake the exam</button>
+            </div>
         </div>
     </section>
 
@@ -1020,6 +1036,10 @@ var el = {
     results: document.getElementById('screen-results'),
     qCount: document.getElementById('q-count'),
     headFull: document.getElementById('head-full'),
+    welcomeNew: document.getElementById('welcome-new'),
+    welcomeSaved: document.getElementById('welcome-saved'),
+    savedScore: document.getElementById('saved-score'),
+    savedMeta: document.getElementById('saved-meta'),
     headBar: document.getElementById('head-bar'),
     qText: document.getElementById('q-text'),
     qOpts: document.getElementById('q-opts'),
@@ -1197,19 +1217,25 @@ function prevQuestion() {
 }
 
 /* ---------- the results and the review ---------- */
-function showResults() {
+function scoreOf(list) {
+    var correct = 0, wrong = 0, skippedCount = 0;
+    for (var j = 0; j < TOTAL; j++) {
+        if (list[j] === null || list[j] === undefined) skippedCount++;
+        else if (list[j] === QUESTIONS[j].a) correct++;
+        else wrong++;
+    }
+    return { correct: correct, wrong: wrong, skipped: skippedCount };
+}
+
+function showResults(record) {
     clearAdvance();
     for (var i = 0; i < TOTAL; i++) {
         if (picks[i] === null) skipped[i] = true;
     }
-    var correct = 0, wrong = 0, skippedCount = 0;
-    for (var j = 0; j < TOTAL; j++) {
-        if (picks[j] === null) skippedCount++;
-        else if (picks[j] === QUESTIONS[j].a) correct++;
-        else wrong++;
-    }
-    el.scoreValue.textContent = correct + ' / ' + TOTAL;
-    el.scoreSub.textContent = correct + ' correct · ' + wrong + ' wrong · ' + skippedCount + ' skipped';
+    var s = scoreOf(picks);
+    el.scoreValue.textContent = s.correct + ' / ' + TOTAL;
+    el.scoreSub.textContent = s.correct + ' correct · ' + s.wrong + ' wrong · ' + s.skipped + ' skipped';
+    if (record) saveFirstAttempt();
     view = 'results';
     ridx = 0;
     el.qCount.textContent = 'Results';
@@ -1259,8 +1285,68 @@ function escapeHtml(s) {
     return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 }
 
-/* ---------- wiring ---------- */
-document.getElementById('start-btn').addEventListener('click', function () {
+/* ---------- the first attempt kept on this device ---------- */
+var STORE_KEY = 'al-maestro-unit7-exam-first-attempt-v1';
+
+function readSaved() {
+    try {
+        var raw = localStorage.getItem(STORE_KEY);
+        if (!raw) return null;
+        var d = JSON.parse(raw);
+        if (!d || !Array.isArray(d.picks) || d.picks.length !== TOTAL || !Array.isArray(d.skipped)) return null;
+        for (var i = 0; i < TOTAL; i++) {
+            var p = d.picks[i];
+            if (p !== null && !(typeof p === 'number' && p >= 0 && p < 4)) return null;
+        }
+        return d;
+    } catch (e) {
+        return null;
+    }
+}
+
+function saveFirstAttempt() {
+    if (readSaved()) return;   /* one copy only: a later attempt never overwrites the first */
+    var payload = {
+        v: 1,
+        at: new Date().toISOString(),
+        picks: picks.slice(),
+        skipped: skipped.slice()
+    };
+    try {
+        localStorage.setItem(STORE_KEY, JSON.stringify(payload));
+    } catch (e) { /* private mode or a full store: the exam itself still works */ }
+}
+
+function savedDate(iso) {
+    try {
+        var d = new Date(iso);
+        if (isNaN(d.getTime())) return '';
+        return d.toLocaleDateString('en-GB', { day: 'numeric', month: 'long' });
+    } catch (e) {
+        return '';
+    }
+}
+
+function renderStart() {
+    var saved = readSaved();
+    el.welcomeNew.hidden = !!saved;
+    el.welcomeSaved.hidden = !saved;
+    if (!saved) return;
+    var s = scoreOf(saved.picks);
+    el.savedScore.textContent = s.correct + ' / ' + TOTAL;
+    var bits = [];
+    var when = savedDate(saved.at);
+    if (when) bits.push(when);
+    bits.push(s.correct + ' correct');
+    bits.push(s.wrong + ' wrong');
+    bits.push(s.skipped + ' skipped');
+    el.savedMeta.textContent = bits.join(' · ');
+}
+
+function startExam() {
+    clearAdvance();
+    picks = new Array(TOTAL).fill(null);
+    skipped = new Array(TOTAL).fill(false);
     view = 'exam';
     idx = 0;
     el.headFull.hidden = true;
@@ -1270,17 +1356,32 @@ document.getElementById('start-btn').addEventListener('click', function () {
     el.exam.hidden = false;
     renderExam();
     toTop();
-});
+}
+
+function reviewSavedAttempt() {
+    var saved = readSaved();
+    if (!saved) return;
+    picks = saved.picks.slice();
+    skipped = saved.skipped.slice();
+    showResults(false);
+}
+
+/* ---------- wiring ---------- */
+document.getElementById('start-btn').addEventListener('click', startExam);
+document.getElementById('retake').addEventListener('click', startExam);
+document.getElementById('review-saved').addEventListener('click', reviewSavedAttempt);
 
 el.qNext.addEventListener('click', nextQuestion);
 el.qBack.addEventListener('click', prevQuestion);
-el.qShow.addEventListener('click', showResults);
+el.qShow.addEventListener('click', function () { showResults(true); });
 el.rNext.addEventListener('click', function () {
     if (ridx < TOTAL - 1) { ridx += 1; renderReview(); toTop(); }
 });
 el.rBack.addEventListener('click', function () {
     if (ridx > 0) { ridx -= 1; renderReview(); toTop(); }
 });
+
+renderStart();
 
 /* the installed app keeps working offline */
 if ('serviceWorker' in navigator) {
