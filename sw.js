@@ -1,11 +1,13 @@
 /* AL MAESTRO service worker */
-var CACHE = 'al-maestro-v14';
+var CACHE = 'al-maestro-v15';
 
 var SHELL = [
     './',
     './index.html',
     './unit-7/',
     './unit-7/index.html',
+    './unit-7/exam/',
+    './unit-7/exam/index.html',
     './japan/',
     './japan/index.html',
     './airport-journey/',
